@@ -43,6 +43,7 @@ Some subjects change over time. Medicine, law, software, current affairs, langua
 8. Click **Start Review**.
 9. In the slideshow, use **Approve** to save and unsuspend, or **Reject** to suspend without saving.
 10. Use **Previous** and **Next** to move through the cards.
+11. Review limit is 500. 
 
 ## Requirements
 
@@ -50,7 +51,7 @@ Some subjects change over time. Medicine, law, software, current affairs, langua
 
 ## Support
 
-If you find a bug, have a feature request, or want to share feedback, please use the support link on the add-on page.
+If you find a bug, have a feature request, or want to share feedback, please comment or create an issue.
 
 ## Changelog
 
@@ -61,5 +62,3 @@ If you find a bug, have a feature request, or want to share feedback, please use
 - Date added and date edited filtering.
 - Custom Anki search support.
 - Slideshow review with approve (save and unsuspend) and reject (suspend).
-- Unsaved change warning on close.
-
