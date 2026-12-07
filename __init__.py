@@ -72,7 +72,7 @@ def _card_added_ts(card: Card) -> float:
 class BulkReviewDialog(QDialog):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Bulk Review Manager")
+        self.setWindowTitle("Bulk Card Auditor")
         self.resize(1000, 800)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
@@ -532,22 +532,22 @@ class ReviewSlideshow(QDialog):
         try:
             editor.set_note(None)
         except Exception as exc:
-            print(f"Bulk Review: editor set_note(None) failed: {exc}")
+            print(f"Bulk Card Auditor: editor set_note(None) failed: {exc}")
 
         try:
             editor.cleanup()
         except Exception as exc:
-            print(f"Bulk Review: editor cleanup failed: {exc}")
+            print(f"Bulk Card Auditor: editor cleanup failed: {exc}")
 
         try:
             editor.setParent(None)
         except Exception as exc:
-            print(f"Bulk Review: editor setParent(None) failed: {exc}")
+            print(f"Bulk Card Auditor: editor setParent(None) failed: {exc}")
 
         try:
             editor.deleteLater()
         except Exception as exc:
-            print(f"Bulk Review: editor deleteLater failed: {exc}")
+            print(f"Bulk Card Auditor: editor deleteLater failed: {exc}")
 
         try:
             QApplication.processEvents()
@@ -576,6 +576,6 @@ def open_bulk_reviewer() -> None:
     _search_dialog.show()
 
 
-action: QAction = QAction("Bulk Review", mw)
+action: QAction = QAction("Bulk Card Auditor", mw)
 qconnect(action.triggered, open_bulk_reviewer)
 mw.form.menuTools.addAction(action)

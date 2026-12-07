@@ -1,10 +1,10 @@
-# Bulk Review Manager
+# Bulk Card Auditor
 
 An Anki add-on for auditing note collections where the content can go stale.
 
 ## Why use it?
 
-Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Review Manager gives you a fast slideshow to review, edit, and triage those cards.
+Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Card Auditor gives you a fast slideshow to review, edit, and triage those cards.
 
 ## Features
 
@@ -16,7 +16,7 @@ Some subjects change over time. Your cards can quietly become outdated without y
 - See status, date added, and last edited info for each card at a glance.
 - Unsaved change warning when closing the review window.
 
-Note: Review limit is 500. Slideshow opens a **standard Anki editor** in a separate dialog. If you have installed add-ons that modifies the standard editor behavior, there is no guarantee that it would reflect here.
+Note: Review limit is 500. The slideshow opens a **standard Anki editor** in a separate dialog. If you have installed add-ons that modify the standard editor behavior, their changes may not appear here.
 
 ## Great for
 
@@ -30,17 +30,17 @@ Note: Review limit is 500. Slideshow opens a **standard Anki editor** in a separ
 2. Go to **Tools > Add-ons > Get Add-ons**.
 3. Paste the add-on code and click OK.
 4. Restart Anki.
-5. Open **Tools > Bulk Review** from the menu bar.
+5. Open **Tools > Bulk Card Auditor** from the menu bar.
 
 ## Usage
 
-1. Open **Tools > Bulk Review**.
+1. Open **Tools > Bulk Card Auditor**.
 2. Pick a deck, or leave it on "(All decks)".
 3. Optionally enable **Filter by date** and choose added or edited.
 4. Optionally choose a **Status** filter.
 5. Add any extra search terms if you want.
 6. Click **Search**.
-7. Check the notes you want to review.
+7. Check the notes you want to audit.
 8. Click **Start Review**.
 9. In the slideshow, use **Approve** to save and unsuspend, or **Reject** to suspend without saving.
 10. Use **Previous** and **Next** to move through the cards.
