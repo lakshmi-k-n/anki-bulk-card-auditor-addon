@@ -6,6 +6,8 @@ An Anki add-on for auditing note collections where the content can go stale.
 
 Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Card Auditor gives you a fast slideshow to review, edit, and triage those cards.
 
+![screen-gif](./addon.gif)
+
 ## Features
 
 - Filter notes by deck, card status (New, Learning, Review, Relearning, Suspended), date added, or date last edited.
