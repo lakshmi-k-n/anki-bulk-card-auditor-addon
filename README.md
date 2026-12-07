@@ -1,10 +1,10 @@
 # Bulk Review Manager
 
-An Anki add-on for auditing and refreshing note collections where the content can go stale.
+An Anki add-on for auditing note collections where the content can go stale.
 
 ## Why use it?
 
-Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Review Manager gives you a fast slideshow to review, edit, and triage those cards in bulk, outside the normal study queue.
+Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Review Manager gives you a fast slideshow to review, edit, and triage those cards.
 
 ## Features
 
@@ -16,7 +16,7 @@ Some subjects change over time. Your cards can quietly become outdated without y
 - See status, date added, and last edited info for each card at a glance.
 - Unsaved change warning when closing the review window.
 
-Note: 11. Review limit is 500. 
+Note: Review limit is 500. Slideshow opens a **standard Anki editor** in a separate dialog. If you have installed add-ons that modifies the standard editor behavior, there is no guarantee that it would reflect here.
 
 ## Great for
 
@@ -61,4 +61,4 @@ If you find a bug, have a feature request, or want to share feedback, create an 
 - Deck and status filtering.
 - Date added and date edited filtering.
 - Custom Anki search support.
-- Slideshow review with approve (save and unsuspend) and reject (suspend).
+- Slideshow with standard editor with approve (save and unsuspend) and reject (suspend).
