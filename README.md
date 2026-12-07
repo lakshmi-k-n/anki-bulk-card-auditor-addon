@@ -4,7 +4,7 @@ An Anki add-on for auditing and refreshing note collections where the content ca
 
 ## Why use it?
 
-Some subjects change over time. Medicine, law, software, current affairs, language usage, and product details all shift. Your cards can quietly become outdated without you noticing. Bulk Review Manager gives you a fast slideshow to review, edit, and triage those cards in bulk, outside the normal study queue.
+Some subjects change over time. Your cards can quietly become outdated without you noticing. Bulk Review Manager gives you a fast slideshow to review, edit, and triage those cards in bulk, outside the normal study queue.
 
 ## Features
 
@@ -16,11 +16,12 @@ Some subjects change over time. Medicine, law, software, current affairs, langua
 - See status, date added, and last edited info for each card at a glance.
 - Unsaved change warning when closing the review window.
 
+Note: 11. Review limit is 500. 
+
 ## Great for
 
 - Refreshing factual cards in fast moving subjects.
 - Cleaning up imported decks.
-- Batch editing vocabulary or definitions.
 - Triaging large note collections before studying.
 
 ## Installation
@@ -43,7 +44,6 @@ Some subjects change over time. Medicine, law, software, current affairs, langua
 8. Click **Start Review**.
 9. In the slideshow, use **Approve** to save and unsuspend, or **Reject** to suspend without saving.
 10. Use **Previous** and **Next** to move through the cards.
-11. Review limit is 500. 
 
 ## Requirements
 
@@ -51,7 +51,7 @@ Some subjects change over time. Medicine, law, software, current affairs, langua
 
 ## Support
 
-If you find a bug, have a feature request, or want to share feedback, please comment or create an issue.
+If you find a bug, have a feature request, or want to share feedback, create an issue with the appropriate label.
 
 ## Changelog
 
