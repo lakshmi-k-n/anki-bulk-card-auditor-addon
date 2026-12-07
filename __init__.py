@@ -9,7 +9,7 @@ from aqt import mw
 from aqt.qt import (
     QDialog, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton,
     QListWidget, QListWidgetItem, QLabel, QAction,
-    QComboBox, QScrollArea, Qt, QWidget,
+    QComboBox, QScrollArea, Qt, QWidget, QApplication,
     QDateEdit, QCheckBox, QDate, QColor, QBrush,
     QAbstractItemView,
 )
@@ -74,10 +74,10 @@ class BulkReviewDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Bulk Review Manager")
         self.resize(1000, 800)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         self.notes: List[Note] = []
         self.cards: List[Card] = []
-        # True when the search hit MAX_SEARCH_RESULTS and there were more matches.
         self._results_truncated: bool = False
 
         self._build_ui()
@@ -225,8 +225,6 @@ class BulkReviewDialog(QDialog):
             truncated = False
             for nid in note_ids:
                 if len(filtered) >= MAX_SEARCH_RESULTS:
-                    # There is at least one more candidate, so the result set
-                    # is truncated. We stop scanning to keep this cheap.
                     truncated = True
                     break
                 try:
@@ -344,6 +342,11 @@ class BulkReviewDialog(QDialog):
         selected_cards: List[Card] = [self.cards[i] for i in selected_indices]
 
         global _review_window
+        if _review_window is not None:
+            try:
+                _review_window.close()
+            except Exception:
+                pass
         _review_window = ReviewSlideshow(selected_notes, selected_cards, mw)
         _review_window.show()
         _review_window.raise_()
@@ -361,14 +364,13 @@ class ReviewSlideshow(QDialog):
         self.setWindowTitle("Review Slideshow")
         self.resize(1000, 800)
         self.setMinimumSize(700, 500)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
-        # TODO lazy loading: accept note ids here and fetch each note on demand
-        # in _show_card, keeping only a small window of notes and cards in
-        # memory. Right now every selected note and card is loaded up front.
         self.notes: List[Note] = notes
         self.cards: List[Card] = cards
         self.current_index: int = 0
         self._processed: set = set()
+        self._editor_cleaned_up: bool = False
 
         self._build_ui()
         self._show_card(0)
@@ -439,9 +441,6 @@ class ReviewSlideshow(QDialog):
             self.close()
             return
 
-        # TODO lazy loading: fetch self.notes[index] and its card here instead
-        # of assuming they are already loaded, and evict notes that are far
-        # from the current index to keep memory bounded.
         index = max(0, min(index, len(self.notes) - 1))
         self.current_index = index
         note: Note = self.notes[index]
@@ -513,16 +512,66 @@ class ReviewSlideshow(QDialog):
         new_index = min(idx, len(self.notes) - 1)
         self._show_card(new_index)
 
-    def closeEvent(self, event) -> None:  # type: ignore[override]
+    def _teardown_editor(self) -> None:
+        """Release the editor webview and its mouse grab in the right order.
+
+        The webview grabs the mouse when focused. If the dialog is destroyed
+        while the grab is still active, every other Anki window stops
+        receiving mouse events. Detaching the note, cleaning up, reparenting
+        the widget, deleting it later, and pumping the event loop releases
+        the grab before the dialog is destroyed.
+        """
+        if self._editor_cleaned_up:
+            return
+        self._editor_cleaned_up = True
+
+        editor = getattr(self, "editor", None)
+        if editor is None:
+            return
+
         try:
-            self.editor.cleanup()
+            editor.set_note(None)
+        except Exception as exc:
+            print(f"Bulk Review: editor set_note(None) failed: {exc}")
+
+        try:
+            editor.cleanup()
+        except Exception as exc:
+            print(f"Bulk Review: editor cleanup failed: {exc}")
+
+        try:
+            editor.setParent(None)
+        except Exception as exc:
+            print(f"Bulk Review: editor setParent(None) failed: {exc}")
+
+        try:
+            editor.deleteLater()
+        except Exception as exc:
+            print(f"Bulk Review: editor deleteLater failed: {exc}")
+
+        try:
+            QApplication.processEvents()
         except Exception:
             pass
+
+    def closeEvent(self, event) -> None:  # type: ignore[override]
+        self._teardown_editor()
         event.accept()
+
+    def done(self, result: int) -> None:  # type: ignore[override]
+        # Also runs when the dialog is closed via accept() or reject(), for
+        # example when replaced by a new slideshow from _start_review.
+        self._teardown_editor()
+        super().done(result)
 
 
 def open_bulk_reviewer() -> None:
     global _search_dialog
+    if _search_dialog is not None:
+        try:
+            _search_dialog.close()
+        except Exception:
+            pass
     _search_dialog = BulkReviewDialog(mw)
     _search_dialog.show()
 
