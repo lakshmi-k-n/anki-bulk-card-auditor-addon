@@ -28,7 +28,7 @@ Note: Review limit is 500. The slideshow opens a **standard Anki editor** in a s
 
 ## Platform support
 
-Tested on Linux (Ubuntu) with Anki 26.09.3. The code is pure Python and Qt and should work on Windows and macOS, but those platforms have not been tested by the author. Please report any platform-specific issues.
+Tested on Linux (Ubuntu) with Anki 26.09.3. The code is pure Python and Qt and should work on Windows and macOS, but those platforms have not been tested. Please report any platform-specific issues by creating an issue.
 
 ## Installation
 
