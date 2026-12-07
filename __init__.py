@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import datetime
-from typing import Optional, List, Sequence, Callable
+from typing import Optional, List, Sequence
 
 from aqt import mw
 from aqt.qt import (
@@ -405,12 +405,12 @@ class ReviewSlideshow(QDialog):
         layout.addLayout(nav_layout)
 
         btn_layout = QHBoxLayout()
-        self.approve_btn = QPushButton("Approve (Save, Unsuspend and Remove)")
-        self.reject_btn = QPushButton("Reject (Suspend, Discard and Remove)")
-        qconnect(self.approve_btn.clicked, self._approve)
-        qconnect(self.reject_btn.clicked, self._reject)
-        btn_layout.addWidget(self.approve_btn)
-        btn_layout.addWidget(self.reject_btn)
+        self.toggle_suspend_btn = QPushButton("Suspend")
+        self.remove_btn = QPushButton("Remove from queue")
+        qconnect(self.toggle_suspend_btn.clicked, self._toggle_suspend)
+        qconnect(self.remove_btn.clicked, self._remove_current)
+        btn_layout.addWidget(self.toggle_suspend_btn)
+        btn_layout.addWidget(self.remove_btn)
         layout.addLayout(btn_layout)
 
     def _update_labels(self) -> None:
@@ -420,24 +420,24 @@ class ReviewSlideshow(QDialog):
         total = len(self.notes) + len(self._processed)
         done = len(self._processed)
         self.progress_label.setText(
-            f"Card {self.current_index + 1} of {len(self.notes)}  |  "
+            f"Card {self.current_index + 1} of {len(self.notes)} remaining  |  "
             f"Processed {done} of {total}  |  Status: {status}"
         )
         added: str = _ts_to_str(_card_added_ts(card))
         edited: str = _ts_to_str(float(note.mod))
         self.meta_label.setText(f"Added: {added}    Last edited: {edited}")
 
-    def _update_nav_buttons(self) -> None:
-        if not self.notes:
-            self.prev_btn.setEnabled(False)
-            self.next_btn.setEnabled(False)
-            return
+        if card.queue == -1:
+            self.toggle_suspend_btn.setText("Unsuspend")
+        else:
+            self.toggle_suspend_btn.setText("Suspend")
+
         self.prev_btn.setEnabled(self.current_index > 0)
         self.next_btn.setEnabled(self.current_index < len(self.notes) - 1)
 
     def _show_card(self, index: int) -> None:
         if not self.notes:
-            showInfo("Review finished. All cards were approved or rejected.")
+            showInfo("Review finished. All cards were removed from the queue.")
             self.close()
             return
 
@@ -447,65 +447,43 @@ class ReviewSlideshow(QDialog):
 
         self._update_labels()
         self.editor.set_note(note)
-        self._update_nav_buttons()
-
-    def _save_current_note(
-        self,
-        on_done: Optional[Callable[[], None]] = None,
-    ) -> None:
-        idx: int = self.current_index
-        note: Note = self.notes[idx]
-
-        def after_save() -> None:
-            mw.col.update_note(note)
-            if on_done is not None:
-                on_done()
-
-        self.editor.saveNow(after_save)
 
     def _go_prev(self) -> None:
         if self.current_index <= 0:
             return
-        idx = self.current_index
-        self._save_current_note(on_done=lambda: self._show_card(idx - 1))
+        self._show_card(self.current_index - 1)
 
     def _go_next(self) -> None:
         if self.current_index >= len(self.notes) - 1:
             tooltip("You are on the last card.")
             return
-        idx = self.current_index
-        self._save_current_note(on_done=lambda: self._show_card(idx + 1))
+        self._show_card(self.current_index + 1)
 
-    def _approve(self) -> None:
-        idx = self.current_index
-        card: Card = self.cards[idx]
-
-        def after_save() -> None:
-            if card.queue == -1:
-                mw.col.sched.unsuspend_cards([card.id])
-            self._processed.add(card.id)
-            self._remove_current()
-
-        self._save_current_note(on_done=after_save)
-
-    def _reject(self) -> None:
+    def _toggle_suspend(self) -> None:
         idx = self.current_index
         card: Card = self.cards[idx]
 
-        if card.queue != -1:
+        if card.queue == -1:
+            mw.col.sched.unsuspend_cards([card.id])
+            card.queue = 0
+            tooltip("Card unsuspended.")
+        else:
             mw.col.sched.suspend_cards([card.id])
+            card.queue = -1
+            tooltip("Card suspended.")
 
-        self._processed.add(card.id)
-        tooltip("Card rejected. Edits discarded.")
-        self._remove_current()
+        self._update_labels()
 
     def _remove_current(self) -> None:
         idx = self.current_index
+        card: Card = self.cards[idx]
+        self._processed.add(card.id)
+
         del self.notes[idx]
         del self.cards[idx]
 
         if not self.notes:
-            showInfo("Review finished. All cards were approved or rejected.")
+            showInfo("Review finished. All cards were removed from the queue.")
             self.close()
             return
 
