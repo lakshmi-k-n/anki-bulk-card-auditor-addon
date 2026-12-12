@@ -35,7 +35,7 @@ There is no separate save button. If you edit a field, the edit is committed by 
 
 ## Platform support
 
-Tested on Linux (Ubuntu) with Anki 26.09.3. The code is pure Python and Qt and should work on Windows and macOS, but those platforms have not been tested by the author. Please report any platform-specific issues.
+Tested on Linux (Ubuntu) with Anki 26.09.3. The code is pure Python and Qt and should work on Windows and macOS, but those platforms have not been tested. Please report any platform-specific issues.
 
 ## Installation
 
@@ -64,6 +64,7 @@ Tested on Linux (Ubuntu) with Anki 26.09.3. The code is pure Python and Qt and s
 ## Roadmap
 
 - Configurable result limit (the current cap is 500).
+- Reset a card
 - Full pagination and lazy loading for very large result sets.
 - Saving an audit session so you can pause and resume later.
 
